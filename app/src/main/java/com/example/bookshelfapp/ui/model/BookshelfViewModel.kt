@@ -13,6 +13,7 @@ import com.example.bookshelfapp.BookshelfApplication
 import com.example.bookshelfapp.data.BookshelfDataRepository
 import kotlinx.coroutines.launch
 import okio.IOException
+import retrofit2.HttpException
 
 sealed interface BookshelfUiState {
     data class Success(val data: List<VolumeInfo>) : BookshelfUiState
@@ -36,6 +37,8 @@ class BookshelfViewModel(
                 val result = repository.getAllBooksInfo(query)
                 BookshelfUiState.Success(result)
             } catch (e: IOException) {
+                BookshelfUiState.Error
+            } catch (e: HttpException) {
                 BookshelfUiState.Error
             }
         }

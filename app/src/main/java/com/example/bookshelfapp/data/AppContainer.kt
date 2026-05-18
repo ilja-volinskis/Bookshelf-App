@@ -11,7 +11,7 @@ interface AppContainer {
 }
 
 class DefaultAppContainer : AppContainer {
-    private val baseUrl = "https://www.googleapis.com/books/v1/volumes"
+    private val baseUrl = "https://www.googleapis.com/books/v1/volumes/"
 
     private val retrofit = Retrofit.Builder()
         .baseUrl(baseUrl)

@@ -97,7 +97,7 @@ fun BookshelfErrorScreen(
         Image(
             painter = painterResource(R.drawable.ic_broken_image),
             contentDescription = stringResource(R.string.error_loading_data),
-            modifier = modifier.size(200.dp)
+            modifier = Modifier.size(200.dp)
         )
         Text(
             text = stringResource(R.string.error_loading_data)
